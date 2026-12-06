@@ -127,12 +127,13 @@ source .venv/bin/activate
 
 ### 2. Install the required packages
 
-Install the project dependencies used by the backend, including:
+Install the tested versions from `requirements.txt`:
 
 ```bash
-python3 -m pip install fastapi uvicorn httpx python-dotenv
-python3 -m pip install "mcp==1.28.1" "starlette==0.46.2" "sse-starlette==2.1.3"
+python3 -m pip install -r requirements.txt
 ```
+
+Do not pin `starlette==0.46.2`; it conflicts with `mcp==1.28.1`. Letting pip choose a compatible Starlette works.
 
 ### 3. Configure the environment
 
@@ -191,6 +192,12 @@ The following items still need to be completed or verified by the group:
 - Final report and presentation.
 
 **Note:** The application has been tested locally. GCP deployment and cloud-level security have not yet been confirmed.
+
+**Update (Dec 6, 2026):** The application is deployed on Google Cloud Run and was tested live: https://campus-support-966625959836.us-east1.run.app/app. See:
+
+- [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md): GCP deployment guide
+- [`docs/SECURITY.md`](docs/SECURITY.md): implemented security measures and remaining work
+- [`docs/TESTING.md`](docs/TESTING.md): local and cloud test results, response times, failure scenarios
 
 ## Project Goal
 
