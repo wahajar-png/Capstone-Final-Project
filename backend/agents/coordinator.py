@@ -10,10 +10,17 @@ load_dotenv()
 
 AGENT_SHARED_TOKEN = os.getenv("AGENT_SHARED_TOKEN", "")
 
+# The coordinator calls the helper agents inside the same FastAPI app.
+# Locally the app runs on port 8000; Cloud Run sets the PORT variable (8080).
+AGENT_BASE_URL = os.getenv(
+    "AGENT_BASE_URL",
+    f"http://127.0.0.1:{os.getenv('PORT', '8000')}"
+)
+
 AGENT_URLS = {
-    "advising": "http://127.0.0.1:8000/agents/advising",
-    "it_help": "http://127.0.0.1:8000/agents/it-help",
-    "library_events": "http://127.0.0.1:8000/agents/library-events"
+    "advising": f"{AGENT_BASE_URL}/agents/advising",
+    "it_help": f"{AGENT_BASE_URL}/agents/it-help",
+    "library_events": f"{AGENT_BASE_URL}/agents/library-events"
 }
 
 

@@ -3,11 +3,12 @@ import json
 import logging
 import os
 import time
+from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, Header
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from backend.agents.coordinator import coordinator_response
@@ -19,6 +20,8 @@ from backend.agents.library_events_agent import handle_library_request
 load_dotenv()
 
 AGENT_SHARED_TOKEN = os.getenv("AGENT_SHARED_TOKEN", "")
+
+FRONTEND_FILE = Path(__file__).resolve().parent.parent / "frontend" / "index.html"
 
 
 logging.basicConfig(
@@ -95,6 +98,12 @@ async def log_requests(request, call_next):
 @app.get("/")
 def home():
     return {"message": "Campus Support System is running!"}
+
+
+@app.get("/app")
+def student_chat_page():
+    # Serves the student chat page from the same server as the API.
+    return FileResponse(FRONTEND_FILE)
 
 
 @app.get("/health")
