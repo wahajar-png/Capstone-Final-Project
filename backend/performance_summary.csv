@@ -1,0 +1,2 @@
+test_date,total_requests,successful_requests,failed_requests,success_rate_percent,average_response_time_seconds,fastest_response_time_seconds,slowest_response_time_seconds
+2026-12-06T01:26:51,20,20,0,100.0,0.0153,0.0012,0.0975
